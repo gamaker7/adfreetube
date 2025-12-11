@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help - AdFreeTube</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-bg': '#1a1a1a',
+                        'secondary-bg': '#2d2d2d',
+                        'accent': '#ff6b6b',
+                        'text-primary': '#ffffff',
+                        'text-secondary': '#b0b0b0',
+                        'border-color': '#404040'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #ff6b6b, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(45, 45, 45, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.2);
+        }
+        
+        .particle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+        
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-content.open {
+            max-height: 200px;
+        }
+    </style>
+</head>
+<body class="bg-primary-bg text-text-primary">
+    <!-- Particle Background -->
+    <div id="particle-bg" class="particle-bg"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 glass-effect">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="logo.png" alt="AdFreeTube Logo" class="w-8 h-8">
+                    <span class="text-xl font-bold gradient-text">AdFreeTube</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-text-secondary hover:text-accent transition-colors">Home</a>
+                    <a href="about.html" class="text-text-secondary hover:text-accent transition-colors">About</a>
+                    <a href="help.html" class="text-text-primary hover:text-accent transition-colors">Help</a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed top-16 right-0 w-64 h-screen glass-effect transform translate-x-full transition-transform duration-300 md:hidden z-30">
+        <div class="p-6 space-y-4">
+            <a href="index.html" class="block text-text-secondary hover:text-accent transition-colors">Home</a>
+            <a href="about.html" class="block text-text-secondary hover:text-accent transition-colors">About</a>
+            <a href="help.html" class="block text-text-primary hover:text-accent transition-colors">Help</a>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="pt-24 pb-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12 fade-in">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Help & Support</h1>
+                <p class="text-xl text-text-secondary">Everything you need to know about using AdFreeTube</p>
+            </div>
+            
+            <!-- Quick Start Guide -->
+            <div class="bg-secondary-bg rounded-lg p-8 mb-8 hover-scale transition-all duration-300 fade-in">
+                <h2 class="text-2xl font-bold mb-6 text-accent">Quick Start Guide</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-white font-bold text-sm">1</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">Find a YouTube Video</h3>
+                            <p class="text-text-secondary">Go to YouTube and find the video you want to watch without ads</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-white font-bold text-sm">2</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">Copy the URL</h3>
+                            <p class="text-text-secondary">Copy the video URL from your browser's address bar or use the Share button</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-white font-bold text-sm">3</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">Paste & Watch</h3>
+                            <p class="text-text-secondary">Paste the URL into AdFreeTube and click "Watch Now" to start enjoying ad-free video</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- URL Formats -->
+            <div class="bg-secondary-bg rounded-lg p-8 mb-8 hover-scale transition-all duration-300 fade-in">
+                <h2 class="text-2xl font-bold mb-6 text-accent">Supported URL Formats</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-semibold mb-3 text-text-primary">Standard Videos</h3>
+                        <div class="space-y-2">
+                            <div class="bg-primary-bg p-3 rounded border border-border-color">
+                                <code class="text-accent text-sm">youtube.com/watch?v=VIDEO_ID</code>
+                            </div>
+                            <div class="bg-primary-bg p-3 rounded border border-border-color">
+                                <code class="text-accent text-sm">www.youtube.com/watch?v=VIDEO_ID</code>
+                            </div>
+                            <div class="bg-primary-bg p-3 rounded border border-border-color">
+                                <code class="text-accent text-sm">m.youtube.com/watch?v=VIDEO_ID</code>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-semibold mb-3 text-text-primary">Short URLs</h3>
+                        <div class="space-y-2">
+                            <div class="bg-primary-bg p-3 rounded border border-border-color">
+                                <code class="text-accent text-sm">youtu.be/VIDEO_ID</code>
+                            </div>
+                            <div class="bg-primary-bg p-3 rounded border border-border-color">
+                                <code class="text-accent text-sm">www.youtu.be/VIDEO_ID</code>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-semibold mb-3 text-text-primary">YouTube Shorts</h3>
+                        <div class="space-y-2">
+                            <div class="bg-primary-bg p-3 rounded border border-border-color">
+                                <code class="text-accent text-sm">youtube.com/shorts/VIDEO_ID</code>
+                            </div>
+                            <div class="bg-primary-bg p-3 rounded border border-border-color">
+                                <code class="text-accent text-sm">www.youtube.com/shorts/VIDEO_ID</code>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-semibold mb-3 text-text-primary">Live Streams</h3>
+                        <div class="space-y-2">
+                            <div class="bg-primary-bg p-3 rounded border border-border-color">
+                                <code class="text-accent text-sm">youtube.com/live/VIDEO_ID</code>
+                            </div>
+                            <div class="bg-primary-bg p-3 rounded border border-border-color">
+                                <code class="text-accent text-sm">www.youtube.com/live/VIDEO_ID</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 p-4 bg-primary-bg rounded-lg border border-border-color">
+                    <p class="text-text-secondary text-sm">
+                        <strong>Note:</strong> VIDEO_ID represents the 11-character unique identifier for each YouTube video.
+                        URLs with additional parameters (like &t= for timestamps) are also supported.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Troubleshooting -->
+            <div class="bg-secondary-bg rounded-lg p-8 mb-8 hover-scale transition-all duration-300 fade-in">
+                <h2 class="text-2xl font-bold mb-6 text-accent">Troubleshooting</h2>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-semibold mb-3 text-text-primary">Video Won't Load</h3>
+                        <ul class="list-disc list-inside text-text-secondary space-y-2 ml-4">
+                            <li>Make sure the URL is complete and correctly formatted</li>
+                            <li>Check if the video is still available on YouTube</li>
+                            <li>Try refreshing the page and pasting the URL again</li>
+                            <li>Ensure you have a stable internet connection</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-semibold mb-3 text-text-primary">"Invalid URL" Error</h3>
+                        <ul class="list-disc list-inside text-text-secondary space-y-2 ml-4">
+                            <li>Verify you're using a valid YouTube URL</li>
+                            <li>Check for any extra spaces or characters in the URL</li>
+                            <li>Make sure the URL starts with http:// or https://</li>
+                            <li>Try copying the URL directly from YouTube again</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-semibold mb-3 text-text-primary">Video Shows Ads</h3>
+                        <ul class="list-disc list-inside text-text-secondary space-y-2 ml-4">
+                            <li>Some videos may still show ads due to creator settings</li>
+                            <li>Live streams may include ads that we cannot block</li>
+                            <li>Certain premium or rented content may have mandatory ads</li>
+                            <li>Try a different video to see if the issue persists</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-semibold mb-3 text-text-primary">Mobile Issues</h3>
+                        <ul class="list-disc list-inside text-text-secondary space-y-2 ml-4">
+                            <li>Ensure you're using a modern mobile browser</li>
+                            <li>Try rotating your device to landscape mode for better viewing</li>
+                            <li>Check if your browser allows third-party cookies</li>
+                            <li>Try clearing your browser cache and cookies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="bg-secondary-bg rounded-lg p-8 mb-8 hover-scale transition-all duration-300 fade-in">
+                <h2 class="text-2xl font-bold mb-6 text-accent">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <div class="faq-item border border-border-color rounded-lg">
+                        <button class="faq-toggle w-full text-left p-4 flex justify-between items-center hover:bg-primary-bg transition-colors">
+                            <span class="font-semibold">Is this service free to use?</span>
+                            <svg class="w-5 h-5 transform transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-4 pb-4">
+                            <p class="text-text-secondary">Yes, AdFreeTube is completely free to use. There are no hidden fees, subscriptions, or premium tiers. Simply paste a YouTube URL and start watching immediately.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item border border-border-color rounded-lg">
+                        <button class="faq-toggle w-full text-left p-4 flex justify-between items-center hover:bg-primary-bg transition-colors">
+                            <span class="font-semibold">Is this legal?</span>
+                            <svg class="w-5 h-5 transform transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-4 pb-4">
+                            <p class="text-text-secondary">Yes, AdFreeTube uses YouTube's official embedding API and privacy-enhanced mode. We don't modify or redistribute content, we simply provide a different way to access publicly available YouTube videos.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item border border-border-color rounded-lg">
+                        <button class="faq-toggle w-full text-left p-4 flex justify-between items-center hover:bg-primary-bg transition-colors">
+                            <span class="font-semibold">Do you collect my data?</span>
+                            <svg class="w-5 h-5 transform transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-4 pb-4">
+                            <p class="text-text-secondary">No, we don't collect or store any personal data. Your video history is saved locally in your browser using localStorage, and we don't have access to it. We use YouTube's privacy-enhanced mode to minimize data collection.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item border border-border-color rounded-lg">
+                        <button class="faq-toggle w-full text-left p-4 flex justify-between items-center hover:bg-primary-bg transition-colors">
+                            <span class="font-semibold">Can I watch private or age-restricted videos?</span>
+                            <svg class="w-5 h-5 transform transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-4 pb-4">
+                            <p class="text-text-secondary">No, AdFreeTube can only access publicly available videos. Private videos, deleted content, and age-restricted videos that require login cannot be viewed through our service.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item border border-border-color rounded-lg">
+                        <button class="faq-toggle w-full text-left p-4 flex justify-between items-center hover:bg-primary-bg transition-colors">
+                            <span class="font-semibold">Why do some videos still show ads?</span>
+                            <svg class="w-5 h-5 transform transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                        <div class="faq-content px-4 pb-4">
+                            <p class="text-text-secondary">While our service blocks most ads, some videos may still show ads due to creator settings, live stream broadcasts, or premium content requirements. We use the best available methods to minimize ads, but complete ad-blocking isn't always possible.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Section -->
+            <div class="bg-secondary-bg rounded-lg p-8 hover-scale transition-all duration-300 fade-in">
+                <h2 class="text-2xl font-bold mb-4 text-accent">Still Need Help?</h2>
+                <p class="text-text-secondary leading-relaxed mb-4">
+                    If you're experiencing issues not covered in this help section, or if you have suggestions 
+                    for improving AdFreeTube, we'd love to hear from you.
+                </p>
+                <div class="bg-primary-bg rounded-lg p-4 border border-border-color">
+                    <p class="text-text-secondary text-sm">
+                        <strong>Note:</strong> AdFreeTube is a free service provided as-is. While we strive to 
+                        maintain the best possible experience, we cannot guarantee 100% ad-blocking for all videos 
+                        due to limitations in YouTube's embedding system.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-secondary-bg border-t border-border-color py-8 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <img src="logo.png" alt="AdFreeTube Logo" class="w-6 h-6">
+                <span class="text-lg font-semibold gradient-text">AdFreeTube</span>
+            </div>
+            <p class="text-text-secondary text-sm">
+                © 2025 AdFreeTube. Built for uninterrupted video streaming experience.
+            </p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('translate-x-full');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileMenu.classList.add('translate-x-full');
+            }
+        });
+        
+        // FAQ toggle functionality
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('svg');
+                
+                if (content.classList.contains('open')) {
+                    content.classList.remove('open');
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    // Close all other FAQ items
+                    document.querySelectorAll('.faq-content.open').forEach(openContent => {
+                        openContent.classList.remove('open');
+                    });
+                    document.querySelectorAll('.faq-toggle svg').forEach(openIcon => {
+                        openIcon.style.transform = 'rotate(0deg)';
+                    });
+                    
+                    // Open this FAQ item
+                    content.classList.add('open');
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+        
+        // Animate elements on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            anime({
+                targets: '.fade-in',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 800,
+                delay: anime.stagger(200),
+                easing: 'easeOutQuart'
+            });
+        });
+    </script>
+    <script src="particle-bg.js"></script>
+</body>
+</html>

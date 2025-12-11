@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - AdFreeTube</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-bg': '#1a1a1a',
+                        'secondary-bg': '#2d2d2d',
+                        'accent': '#ff6b6b',
+                        'text-primary': '#ffffff',
+                        'text-secondary': '#b0b0b0',
+                        'border-color': '#404040'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #ff6b6b, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(45, 45, 45, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.2);
+        }
+        
+        .particle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-primary-bg text-text-primary">
+    <!-- Particle Background -->
+    <div id="particle-bg" class="particle-bg"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 glass-effect">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="logo.png" alt="AdFreeTube Logo" class="w-8 h-8">
+                    <span class="text-xl font-bold gradient-text">AdFreeTube</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-text-secondary hover:text-accent transition-colors">Home</a>
+                    <a href="about.html" class="text-text-primary hover:text-accent transition-colors">About</a>
+                    <a href="help.html" class="text-text-secondary hover:text-accent transition-colors">Help</a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed top-16 right-0 w-64 h-screen glass-effect transform translate-x-full transition-transform duration-300 md:hidden z-30">
+        <div class="p-6 space-y-4">
+            <a href="index.html" class="block text-text-secondary hover:text-accent transition-colors">Home</a>
+            <a href="about.html" class="block text-text-primary hover:text-accent transition-colors">About</a>
+            <a href="help.html" class="block text-text-secondary hover:text-accent transition-colors">Help</a>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="pt-24 pb-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12 fade-in">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">About AdFreeTube</h1>
+                <p class="text-xl text-text-secondary">Your gateway to uninterrupted video streaming</p>
+            </div>
+            
+            <!-- About Content -->
+            <div class="space-y-8">
+                <!-- Mission Section -->
+                <div class="bg-secondary-bg rounded-lg p-8 hover-scale transition-all duration-300 fade-in">
+                    <h2 class="text-2xl font-bold mb-4 text-accent">Our Mission</h2>
+                    <p class="text-text-secondary leading-relaxed mb-4">
+                        AdFreeTube was created with a simple mission: to provide a clean, uninterrupted video viewing experience. 
+                        We believe that watching videos online should be enjoyable and distraction-free, without the constant 
+                        interruption of advertisements.
+                    </p>
+                    <p class="text-text-secondary leading-relaxed">
+                        Our platform leverages YouTube's embedding technology while optimizing the viewing experience to remove 
+                        ads and provide a cleaner interface that focuses on what matters most: the content you want to watch.
+                    </p>
+                </div>
+                
+                <!-- How It Works Section -->
+                <div class="bg-secondary-bg rounded-lg p-8 hover-scale transition-all duration-300 fade-in">
+                    <h2 class="text-2xl font-bold mb-6 text-accent">How It Works</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+                                    <span class="text-white font-bold text-sm">1</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-2">Paste URL</h3>
+                                    <p class="text-text-secondary text-sm">Simply paste any YouTube URL into our input field</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+                                    <span class="text-white font-bold text-sm">2</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-2">Process & Validate</h3>
+                                    <p class="text-text-secondary text-sm">We extract the video ID and validate the URL format</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+                                    <span class="text-white font-bold text-sm">3</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold mb-2">Ad-Free Playback</h3>
+                                    <p class="text-text-secondary text-sm">Load the video using YouTube's ad-free embedding</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-center">
+                            <div class="bg-primary-bg rounded-lg p-6 border border-border-color">
+                                <div class="space-y-3">
+                                    <div class="text-sm text-text-secondary">Supported URL formats:</div>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="bg-secondary-bg px-3 py-2 rounded text-accent font-mono">youtube.com/watch?v=...</div>
+                                        <div class="bg-secondary-bg px-3 py-2 rounded text-accent font-mono">youtu.be/...</div>
+                                        <div class="bg-secondary-bg px-3 py-2 rounded text-accent font-mono">youtube.com/shorts/...</div>
+                                        <div class="bg-secondary-bg px-3 py-2 rounded text-accent font-mono">youtube.com/live/...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Features Section -->
+                <div class="bg-secondary-bg rounded-lg p-8 hover-scale transition-all duration-300 fade-in">
+                    <h2 class="text-2xl font-bold mb-6 text-accent">Key Features</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                    <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                </svg>
+                                <h3 class="font-semibold">Ad-Free Experience</h3>
+                            </div>
+                            <p class="text-text-secondary text-sm ml-9">Watch videos without interruptions from advertisements</p>
+                            
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <h3 class="font-semibold">Easy to Use</h3>
+                            </div>
+                            <p class="text-text-secondary text-sm ml-9">Simple paste-and-play interface with no registration required</p>
+                            
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                <h3 class="font-semibold">Video History</h3>
+                            </div>
+                            <p class="text-text-secondary text-sm ml-9">Automatically saves your recently watched videos for quick access</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                                </svg>
+                                <h3 class="font-semibold">All URL Formats</h3>
+                            </div>
+                            <p class="text-text-secondary text-sm ml-9">Supports standard videos, shorts, live streams, and mobile URLs</p>
+                            
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z" clip-rule="evenodd"/>
+                                </svg>
+                                <h3 class="font-semibold">Privacy Focused</h3>
+                            </div>
+                            <p class="text-text-secondary text-sm ml-9">Uses YouTube's privacy-enhanced mode with no data tracking</p>
+                            
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M7 2a1 1 0 011 1v1h3a1 1 0 110 2H9.578a18.87 18.87 0 01-1.724 4.78c.29.354.596.696.914 1.026a1 1 0 11-1.44 1.389c-.188-.196-.373-.396-.554-.6a19.098 19.098 0 01-3.107 3.567 1 1 0 01-1.334-1.49 17.087 17.087 0 003.13-3.733 18.992 18.992 0 01-1.487-2.494 1 1 0 111.79-.89c.234.47.489.928.764 1.372.417-.934.752-1.913.997-2.927H3a1 1 0 110-2h3V3a1 1 0 011-1zm6 6a1 1 0 01.894.553l2.991 5.982a.869.869 0 01.02.037l.99 1.98a1 1 0 11-1.79.895L15.383 16h-4.764l-.724 1.447a1 1 0 11-1.788-.894l.99-1.98.019-.038 2.99-5.982A1 1 0 0113 8zm-1.382 6h2.764L13 11.236 11.618 14z" clip-rule="evenodd"/>
+                                </svg>
+                                <h3 class="font-semibold">Cross-Platform</h3>
+                            </div>
+                            <p class="text-text-secondary text-sm ml-9">Works on desktop, tablet, and mobile devices</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Privacy Section -->
+                <div class="bg-secondary-bg rounded-lg p-8 hover-scale transition-all duration-300 fade-in">
+                    <h2 class="text-2xl font-bold mb-4 text-accent">Privacy & Security</h2>
+                    <p class="text-text-secondary leading-relaxed mb-4">
+                        We take your privacy seriously. AdFreeTube uses YouTube's privacy-enhanced embedding mode, 
+                        which means:
+                    </p>
+                    <ul class="list-disc list-inside text-text-secondary space-y-2 ml-4">
+                        <li>No user data is collected or stored on our servers</li>
+                        <li>Video history is saved locally in your browser only</li>
+                        <li>We don't track your viewing habits or preferences</li>
+                        <li>All video content is served directly from YouTube's servers</li>
+                        <li>No cookies or tracking scripts are used</li>
+                    </ul>
+                </div>
+                
+                <!-- Technical Details -->
+                <div class="bg-secondary-bg rounded-lg p-8 hover-scale transition-all duration-300 fade-in">
+                    <h2 class="text-2xl font-bold mb-4 text-accent">Technical Details</h2>
+                    <p class="text-text-secondary leading-relaxed mb-4">
+                        AdFreeTube leverages YouTube's iframe embedding API with specific parameters to create 
+                        an ad-free viewing experience. Here's how it works:
+                    </p>
+                    <div class="bg-primary-bg rounded-lg p-4 border border-border-color">
+                        <code class="text-accent text-sm">
+                            https://www.youtube-nocookie.com/embed/VIDEO_ID<br>
+                            ?modestbranding=1<br>
+                            &rel=0<br>
+                            &playsinline=1<br>
+                            &fs=1<br>
+                            &showinfo=0
+                        </code>
+                    </div>
+                    <p class="text-text-secondary leading-relaxed mt-4">
+                        The <code class="text-accent">youtube-nocookie.com</code> domain ensures privacy-enhanced mode, 
+                        while the parameters minimize branding, disable related videos, and optimize the player interface.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-secondary-bg border-t border-border-color py-8 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <img src="logo.png" alt="AdFreeTube Logo" class="w-6 h-6">
+                <span class="text-lg font-semibold gradient-text">AdFreeTube</span>
+            </div>
+            <p class="text-text-secondary text-sm">
+                © 2025 AdFreeTube. Built for uninterrupted video streaming experience.
+            </p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('translate-x-full');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileMenu.classList.add('translate-x-full');
+            }
+        });
+        
+        // Animate elements on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            anime({
+                targets: '.fade-in',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 800,
+                delay: anime.stagger(200),
+                easing: 'easeOutQuart'
+            });
+        });
+    </script>
+    <script src="particle-bg.js"></script>
+</body>
+</html>
